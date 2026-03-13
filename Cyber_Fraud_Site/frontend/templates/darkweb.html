@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dark Web Email Leak Check</title>
+
+    <style>
+        /* Cyber Security / Dark Web Theme Redesign */
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;700&display=swap');
+
+        body {
+    margin: 0;
+    font-family: "Fira Code", monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #00ff41;
+    overflow: hidden;
+
+    /* Multiple layered backgrounds */
+    background:
+        
+        url("https://wallpapercave.com/wp/wp2406485.jpg");
+
+    background-size:
+        cover,
+        30px 30px,
+        30px 30px,
+        cover;
+
+    background-position: center;
+    background-repeat: no-repeat;
+}
+        
+
+        /* Card container */
+        .container {
+            width: 450px;
+            padding: 40px;
+            border-radius: 4px; /* Sharper edges for a more technical look */
+            background: rgba(15, 15, 15, 0.95);
+            text-align: center;
+            box-shadow: 0px 0px 20px rgba(0, 255, 65, 0.2);
+            border: 1px solid #00ff41;
+            animation: scanline 4s linear infinite, slideUp 0.6s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Scanline effect */
+        .container::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #00ff41;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+        }
+
+        h3 {
+            color: #ff3e3e; /* Warning Red */
+            font-size: 14px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Email Input */
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #00ff41;
+            border-radius: 0;
+            background: #000;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #00ff41;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+            font-family: "Fira Code", monospace;
+        }
+
+        input:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+            border-color: #fff;
+        }
+
+        /* Button */
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #00ff41;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: transparent;
+            color: #00ff41;
+            text-transform: uppercase;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+        }
+
+        /* Result text */
+        #result {
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px #00ff41;
+        }
+
+        /* Back button */
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        a:hover {
+            color: #00ff41;
+            text-decoration: none;
+        }
+
+        /* Example list styles */
+        ul li {
+            font-size: 13px;
+            color: #888;
+            border-bottom: 1px solid #222;
+            padding: 5px 0;
+        }
+
+        /* Specific button for "Read More" */
+        #read-more-btn {
+            background: #222;
+            color: #888;
+            border-color: #444;
+            font-size: 10px;
+            padding: 5px;
+        }
+
+        #read-more-btn:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide Scrollbar */
+        .container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .container::-webkit-scrollbar-thumb {
+            background: #00ff41;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>[ ANALYZING_THREAT ]</h2>
+
+        <input type="email" id="email" placeholder="USER_EMAIL@IDENTITY.SYS">
+
+        <button onclick="checkDarkWeb()">INITIALIZE SCAN</button>
+
+        <p id="result"></p>
+
+        <div style="margin-top: 30px; text-align: left;">
+            <h3 style="margin-bottom: 10px;">> DATA_BREACH_LOGS:</h3>
+            <ul style="list-style-type: none; padding: 0;">
+                <li>• test@gmail.com</li>
+                <li>• admin@yahoo.com</li>
+                <li>• user123@hotmail.com</li>
+                <li>• hack@example.com</li>
+                <li>• victim@outlook.com</li>
+            </ul>
+            <div id="more-examples" style="display: none;">
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>• breached@protonmail.com</li>
+                    <li>• leaked@icloud.com</li>
+                    <li>• exposed@live.com</li>
+                    <li>• compromised@gmail.com</li>
+                    <li>• hacked@ymail.com</li>
+                </ul>
+            </div>
+            <button id="read-more-btn" onclick="toggleExamples()">EXPAND_LOGS</button>
+        </div>
+
+        <a href="/">RETURN TO ROOT</a>
+
+    </div>
+
+    <script>
+        function checkDarkWeb() {
+            const email = document.getElementById("email").value;
+            const resultDisplay = document.getElementById("result");
+            
+            resultDisplay.innerText = "RUNNING_HEURISTICS...";
+
+            fetch("/check_darkweb", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            })
+            .then(res => res.json())
+            .then(data => {
+                resultDisplay.innerText = `> ${data.result}`;
+            })
+            .catch(err => {
+                resultDisplay.innerText = "> ERROR: CONNECTION_LOST";
+            });
+        }
+
+        function toggleExamples() {
+            const moreExamples = document.getElementById("more-examples");
+            const readMoreBtn = document.getElementById("read-more-btn");
+
+            if (moreExamples.style.display === "none") {
+                moreExamples.style.display = "block";
+                readMoreBtn.innerText = "COLLAPSE_LOGS";
+            } else {
+                moreExamples.style.display = "none";
+                readMoreBtn.innerText = "EXPAND_LOGS";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

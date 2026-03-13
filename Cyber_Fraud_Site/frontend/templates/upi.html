@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UPI Fraud Detection</title>
+
+    <style>
+        /* Cyber Security / Dark Web Redesign */
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+body {
+    margin: 0;
+    font-family: 'Fira Code', monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* ADDED THIS LINE - Solid black base */
+    background-color: #050505; 
+    
+    /* MODIFIED THIS SECTION TO MULTIPLE LAYERS */
+    background-image: 
+        /* Layer 1: Strong gradient to fade image and create vignette */
+        radial-gradient(circle, rgba(5, 5, 5, 0.4) 30%, rgba(5, 5, 5, 1) 100%),
+        /* Layer 2: Original grid (now more visible) */
+        linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+        /* Layer 3: The fraud UPI image - REPLACE LINK */
+        url('https://i.pinimg.com/736x/86/e6/d0/86e6d0c01278ccb39a21c31b8ef6741a.jpg'); 
+
+    /* MATCH SIZE TO LAYERS ABOVE */
+    background-size: auto, 20px 20px, 20px 20px, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    color: #00f2ff;
+    overflow: hidden;
+}
+        /* Card Container */
+        .container {
+            width: 450px;
+            background: rgba(10, 10, 10, 0.9);
+            padding: 40px;
+            border-radius: 4px; /* Sharper edges for technical look */
+            text-align: center;
+            box-shadow: 0px 0px 30px rgba(0, 242, 255, 0.2);
+            border: 1px solid #00f2ff;
+            animation: slideUp 0.8s ease, flicker 2s infinite alternate;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Scanline effect */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #00f2ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        h3 {
+            color: #ff3e3e; /* Warning Red for examples */
+            font-size: 13px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-left: 3px solid #ff3e3e;
+            padding-left: 10px;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #00f2ff;
+            background: #000;
+            border-radius: 0;
+            font-size: 14px;
+            color: #00f2ff;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+            font-family: 'Fira Code', monospace;
+        }
+
+        input:focus {
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.6);
+            background: #0a0a0a;
+        }
+
+        /* Button */
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #00f2ff;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            background: #00f2ff;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            background: transparent;
+            color: #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        /* Result */
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 8px #00f2ff;
+        }
+
+        /* Back button */
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        a:hover {
+            color: #00f2ff;
+        }
+
+        /* Example list styles */
+        ul li {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 4px;
+        }
+
+        #read-more-btn {
+            background: transparent;
+            color: #ff3e3e;
+            border: 1px solid #ff3e3e;
+            font-size: 10px;
+            padding: 5px 10px;
+            margin-top: 10px;
+            width: auto;
+        }
+
+        #read-more-btn:hover {
+            background: #ff3e3e;
+            color: #000;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.95; }
+            100% { opacity: 1; }
+        }
+
+        /* Scrollbar styling */
+        .container::-webkit-scrollbar { width: 4px; }
+        .container::-webkit-scrollbar-thumb { background: #00f2ff; }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>[ UPI_SCANNER ]</h2>
+
+        <input type="number" id="amount" placeholder="TRANSACTION_AMT">
+
+        <input type="number" id="location_change" placeholder="LOC_BREACH (0/1)">
+
+        <input type="number" id="device_change" placeholder="DEV_BREACH (0/1)">
+
+        <button onclick="checkUPI()">EXECUTE SCAN</button>
+
+        <p id="result">SYSTEM READY...</p>
+
+        <div style="margin-top: 30px; text-align: left;">
+            <h3>REPORTED_FRAUD_LOGS:</h3>
+            <ul style="list-style-type: none; padding: 0;">
+                <li>• AMT: ₹75k | LOC: 1 | DEV: 0</li>
+                <li>• AMT: ₹120k | LOC: 1 | DEV: 1</li>
+                <li>• AMT: ₹50k | LOC: 0 | DEV: 1</li>
+                <li>• AMT: ₹200k | LOC: 1 | DEV: 1</li>
+                <li>• AMT: ₹30k | LOC: 1 | DEV: 0</li>
+            </ul>
+            <div id="more-examples" style="display: none;">
+                <ul style="list-style-type: none; padding: 0;">
+                    <li>• AMT: ₹85k | LOC: 1 | DEV: 0</li>
+                    <li>• AMT: ₹150k | LOC: 0 | DEV: 1</li>
+                    <li>• AMT: ₹60k | LOC: 1 | DEV: 1</li>
+                    <li>• AMT: ₹95k | LOC: 1 | DEV: 0</li>
+                    <li>• AMT: ₹180k | LOC: 0 | DEV: 1</li>
+                </ul>
+            </div>
+            <button id="read-more-btn" onclick="toggleExamples()">ACCESS_LOGS</button>
+        </div>
+
+        <a href="/">TERMINAL_EXIT</a>
+
+    </div>
+
+    <script>
+        function checkUPI() {
+            const amount = document.getElementById("amount").value;
+            const location_change = document.getElementById("location_change").value;
+            const device_change = document.getElementById("device_change").value;
+            const resultElement = document.getElementById("result");
+
+            resultElement.innerText = "ANALYZING_PACKETS...";
+
+            fetch("/check_upi", {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount, location_change, device_change })
+            })
+            .then(res => res.json())
+            .then(data => {
+                resultElement.innerText = "> " + data.result;
+            })
+            .catch(err => {
+                resultElement.innerText = "> ERROR: BUFFER_OVERFLOW";
+            });
+        }
+
+        function toggleExamples() {
+            const moreExamples = document.getElementById("more-examples");
+            const readMoreBtn = document.getElementById("read-more-btn");
+
+            if (moreExamples.style.display === "none") {
+                moreExamples.style.display = "block";
+                readMoreBtn.innerText = "CLOSE_LOGS";
+            } else {
+                moreExamples.style.display = "none";
+                readMoreBtn.innerText = "ACCESS_LOGS";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
